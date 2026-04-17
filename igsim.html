@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Rangka HP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300&display=swap" rel="stylesheet">
+<style>
+body{
+    background-image: url('wpp.jpeg');
+    background-size: cover;
+    background-position: center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+/* Rangka HP */
+.hp{
+    width:280px;
+    height:560px;
+    background:black;
+    border:10px solid #2c2c2c;
+    border-radius:40px;
+    position:relative;
+    box-shadow:0 0 30px rgba(0,0,0,0.7);
+    overflow:hidden;
+}
+
+/* Layar */
+.layar{
+    width:100%;
+    height:100%;
+    background-color: white;
+    border-radius:30px;
+    background-size: cover;
+    background-position: center;
+}
+.jam{
+    position:absolute;
+    top:15px;
+    left:14%;
+    transform: translateX(-50%) scaleY(1.5);
+    transform-origin:center;
+
+    font-size:14px;
+    font-weight:100;
+    font-family: 'Arial Narrow', sans-serif;
+    letter-spacing:2px;
+    line-height:1.1;
+  
+}
+
+
+
+/* Notch / kamera atas */
+.notch{
+    width:120px;
+    height:25px;
+    background:#111;
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:20px;
+}
+
+/* Tombol samping */
+.tombol{
+    position:absolute;
+    width:5px;
+    height:50px;
+    background:#ece4e4;
+    right:-12px;
+    top:120px;
+    border-radius:10px;
+}
+
+.tombol2{
+    position:absolute;
+    width:5px;
+    height:80px;
+    background:#ece4e4;
+    left:-12px;
+    top:150px;
+    border-radius:10px;
+}
+.status-bar{
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  padding: 0 148px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  font-size: 14px;
+  z-index: 10;
+}
+.kanan{
+  display: flex;
+  gap: 5px;
+  font-size: 19px;
+}
+
+
+.gesture{
+    position:absolute;
+    bottom:5px;
+    left:50%;
+    transform:translateX(-50%);
+    
+    width:120px;
+    height:5px;
+    background: black;
+    border-radius:10px;
+    
+    opacity:0.8;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+.ig{
+  background:white;
+  font-family:Arial, sans-serif;
+  padding:10px;
+  box-sizing:border-box;
+  overflow:auto;
+  padding-top: 45px;
+}
+
+/* top */
+.top{
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+/* profil */
+.profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.profile img{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+}
+
+.stats{
+  display:flex;
+  justify-content:space-around;
+  flex:1;
+  text-align:center;
+  font-size:12px;
+}
+
+/* bio */
+.bio{
+  font-size:12px;
+  margin:10px 0;
+}
+
+.link{
+  color:#007aff;
+}
+
+/* tombol */
+.btns{
+  display:flex;
+  gap:5px;
+}
+
+.btns div{
+  flex:1;
+  background:#eee;
+  text-align:center;
+  padding:6px;
+  border-radius:8px;
+  font-size:12px;
+}
+
+/* highlight */
+.highlight{
+  display:flex;
+  gap:10px;
+  margin:10px 0;
+}
+
+.circle{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:2px solid #ddd;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+}
+
+.circle img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+}
+
+.pink{background:pink;}
+.black{background:black;}
+
+/* menu */
+.menu{
+  display:flex;
+  justify-content:space-around;
+  margin:10px 0;
+  font-size:20px;
+}
+
+.aktif{
+  border-bottom:2px solid black;
+}
+
+/* grid */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+}
+
+.grid img{
+  width:100%;
+  height:100px;
+  object-fit:cover;
+}
+</style>
+</head>
+<body>
+
+<div class="hp">
+    <div class="notch">
+      <div class="status-bar" >
+        
+        <div class="kanan">
+          <i class="bi bi-wifi" style="color: black;"></i>
+          <i class="bi bi-battery-half" style="color: black;"></i>
+        </div>
+      </div>
+    </div>
+    <!--layar-->
+    <div class="layar">
+      <div class="jam" id="jam">12:15</div>
+       <div class="ig">
+
+  <!-- header -->
+  <div class="top">
+    <span class="username">ss4nrrAa</span>
+    <div>
+      <i class="bi bi-plus-square"></i>
+      <i class="bi bi-list"></i>
+    </div>
+  </div>
+
+  <!-- profil -->
+  <div class="profile">
+    <img src="https://picsum.photos/200/300?4">
+    <div class="stats">
+      <div><b>2</b><br>postingan</div>
+      <div><b>60B</b><br>pengikut</div>
+      <div><b>0</b><br>mengikuti</div>
+    </div>
+  </div>
+
+  <!-- bio -->
+  <div class="bio">
+    <b>Pelukis</b><br>
+   Aku pelukis di masa depan ><
+  </div>
+
+  <!-- tombol -->
+  <div class="btns">
+    <div>Edit profil</div>
+    <div>Bagikan profil</div>
+  </div>
+
+  <!-- highlight -->
+  <div class="highlight">
+    <div class="circle">+</div>
+    <div class="circle"><img src="https://picsum.photos/200/300?3"></div>
+    <div class="circle pink"></div>
+    <div class="circle black"></div>
+  </div>
+
+  <!-- menu -->
+  <div class="menu">
+    <i class="bi bi-grid-3x3-gap-fill aktif"></i>
+    <i class="bi bi-person"></i>
+  </div>
+
+  <!-- postingan -->
+  <div class="grid">  
+  <img src="https://picsum.photos/200/300?1">
+    <img src="https://picsum.photos/200/300?2">
+  </div>
+
+</div>
+
+    </div>
+    <div class="tombol"></div>
+    <div class="tombol2"></div>
+  <a href="sim2.html" class="gesture"><h1></h1></a>
+</div>
+
+ <script>
+   
+   
+ </script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Rangka HP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300&display=swap" rel="stylesheet">
+<style>
+body{
+    background-image: url('wpp.jpeg');
+    background-size: cover;
+    background-position: center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+/* Rangka HP */
+.hp{
+    width:280px;
+    height:560px;
+    background:black;
+    border:10px solid #2c2c2c;
+    border-radius:40px;
+    position:relative;
+    box-shadow:0 0 30px rgba(0,0,0,0.7);
+    overflow: hidden;
+}
+
+/* Layar */
+.layar{
+    width:100%;
+    height:100%;
+    background-color: white;
+    border-radius:30px;
+    background-size: cover;
+    background-position: center;
+    
+}
+.jam{
+    position:absolute;
+    top:15px;
+    left:14%;
+    transform: translateX(-50%) scaleY(1.5);
+    transform-origin:center;
+
+    font-size:14px;
+    font-weight:100;
+    font-family: 'Arial Narrow', sans-serif;
+    letter-spacing:2px;
+    line-height:1.1;
+  
+}
+
+
+
+/* Notch / kamera atas */
+.notch{
+    width:120px;
+    height:25px;
+    background:#111;
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:20px;
+}
+
+/* Tombol samping */
+.tombol{
+  position:absolute;
+  width:5px;
+  height:50px;
+  background:#ece4e4;
+  
+  top:50%;
+  right:calc(50% - 140px - 10px); 
+  transform:translateY(-50%);
+  border-radius:10px;
+}
+
+.tombol2{
+  position:absolute;
+  width:5px;
+  height:80px;
+  background:#ece4e4;
+  
+  top:55%;
+  left:calc(50% - 140px - 10px);
+  transform:translateY(-50%);
+  border-radius:10px;
+}
+
+.status-bar{
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  padding: 0 148px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  font-size: 14px;
+  z-index: 10;
+}
+.kanan{
+  display: flex;
+  gap: 5px;
+  font-size: 19px;
+}
+
+
+.gesture{
+    position:absolute;
+    bottom:5px;
+    left:50%;
+    transform:translateX(-50%);
+    
+    width:120px;
+    height:5px;
+    background: black;
+    border-radius:10px;
+    
+    opacity:0.8;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+.wa{
+  background:#f2f2f7;
+  font-family:Arial, sans-serif;
+  padding:10px;
+  box-sizing:border-box;
+  overflow:auto;
+  padding-top: 45px;
+}
+
+/* top */
+.wa-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.edit{
+  color:#007aff;
+}
+
+.icons i{
+  font-size:18px;
+  margin-left:10px;
+  color:#007aff;
+}
+
+/* title */
+.title{
+  font-size:22px;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+/* search */
+.search{
+  background:#e5e5ea;
+  padding:6px 10px;
+  border-radius:10px;
+  font-size:12px;
+  color:#777;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+/* menu */
+.menu-wa{
+  display:flex;
+  justify-content:space-between;
+  margin:10px 0;
+  color:#007aff;
+  font-size:13px;
+}
+
+/* arsip */
+.arsip{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:5px;
+}
+
+.jumlah{
+  margin-left:auto;
+  color:#007aff;
+}
+
+/* chat */
+.chat{
+  display:flex;
+  gap:10px;
+  background:white;
+  padding:10px;
+  border-bottom:1px solid #eee;
+}
+
+.chat img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+}
+
+.isi{
+  flex:1;
+}
+
+.atas{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+}
+
+.bawah{
+  font-size:12px;
+  color:#777;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* badge */
+.badge{
+  background:#007aff;
+  color:white;
+  font-size:10px;
+  padding:3px 6px;
+  border-radius:50%;
+}
+
+/* navbar */.wa-nav{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:60px;
+  background:#fff;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  border-top:1px solid #ddd;
+}
+
+.wa-nav div{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  color:#8e8e93;
+  padding-bottom: 13px;
+}
+
+/* ICON LEBIH GEDE */
+.wa-nav i{
+  font-size:22px;
+  margin-bottom:2px;
+}
+
+/* ACTIVE (biru iOS) */
+.wa-nav .active{
+  color:#007aff;
+}
+
+/* biar badge bisa nempel di icon */
+.chat-icon{
+  position:relative;
+}
+
+/* badge merah */
+.notif{
+  position:absolute;
+  top:-3px;
+  right:8px;
+  background:red;
+  color:white;
+  font-size:9px;
+  padding:2px 5px;
+  border-radius:10px;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="hp">
+    <div class="notch">
+      <div class="status-bar" >
+        
+        <div class="kanan">
+          <i class="bi bi-wifi" style="color: black;"></i>
+          <i class="bi bi-battery-half" style="color: black;"></i>
+        </div>
+      </div>
+    </div>
+    <!--layar-->
+    <div class="layar">
+      <div class="jam" id="jam">12:15</div>
+   <div class=" wa">
+
+  <!-- Header -->
+  <div class="wa-top">
+    <span class="edit">Edit</span>
+    <div class="icons">
+      <i class="bi bi-camera"></i>
+      <i class="bi bi-pencil-square"></i>
+    </div>
+  </div>
+
+  <div class="title">Chat</div>
+
+  <!-- Search -->
+  <div class="search">
+    <i class="bi bi-search"></i>
+    <span>Cari</span>
+  </div>
+
+  <!-- Menu atas -->
+  <div class="menu-wa">
+    <span>Daftar Siaran</span>
+    <span>Grup Baru</span>
+  </div>
+
+  <!-- Arsip -->
+  <div class="arsip">
+    <i class="bi bi-archive"></i>
+    <span>Diarsipkan</span>
+    <span class="jumlah">999</span>
+  </div>
+<!-- Chat list -->
+<div class="chat">
+  <img src="pf1.jpeg">
+  <div class="isi">
+    <div class="atas">
+      <b>veo</b>
+      <span>18.40</span>
+    </div>
+    <div class="bawah">
+      main woi
+      <span class="badge">2</span>
+    </div>
+  </div>
+</div>
+
+<div class="chat">
+  <img src="pf2.jpeg">
+  <div class="isi">
+    <div class="atas">
+      <b>Masa Depan</b>
+      <span>18.39</span>
+    </div>
+    <div class="bawah">
+      XI RPL 3 SUKSES 
+      <span class="badge">1</span>
+    </div>
+  </div>
+</div>
+
+<div class="chat">
+  <img src="pfp.jpeg">
+  <div class="isi">
+    <div class="atas">
+      <b>rara</b>
+      <span>18.36</span>
+    </div>
+    <div class="bawah">
+      Apa kabar ?
+      <span class="badge">1</span>
+    </div>
+  </div>
+</div>
+
+<div class="chat">
+  <img src="pf4.jpeg">
+  <div class="isi">
+    <div class="atas">
+      <b>+62P</b>
+      <span>18.36</span>
+    </div>
+    <div class="bawah">
+      Edhe mua më pëlqen ti
+      <span class="badge">1</span>
+    </div>
+  </div>
+</div>
+
+<div class="chat">
+  <img src="pf5.jpeg">
+  <div class="isi">
+    <div class="atas">
+      <b>+64</b>
+      <span>18.32</span>
+    </div>
+    <div class="bawah">
+     heii
+      <span class="badge">2</span>
+    </div>
+  </div>
+</div>
+
+<div class="chat">
+  <img src="https://i.pinimg.com/236x/99/88/77/profile.jpg">
+  <div class="isi">
+    <div class="atas">
+      <b>Dinaa'20</b>
+      <span>18.31</span>
+    </div>
+    <div class="bawah">
+      Alhamdulillah
+      <span class="badge">1</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- navbar bawah -->
+<div class="wa-nav">
+  <div>
+    <i class="bi bi-clock"></i>
+    <span>Pembaruan</span>
+  </div>
+  <div>
+    <i class="bi bi-telephone"></i>
+    <span>Panggilan</span>
+  </div>
+  <div>
+    <i class="bi bi-people"></i>
+    <span>Komunitas</span>
+  </div>
+
+  <!-- CHAT (ADA BADGE) -->
+  <div class="active chat-icon">
+    <i class="bi bi-chat-dots"></i>
+    <span class="notif">104</span>
+    <span>Chat</span>
+  </div>
+
+  <div>
+    <i class="bi bi-gear"></i>
+    <span>Pengaturan</span>
+  </div>
+</div>
+
+
+    </div>
+
+  <a href="sim2.html" class="gesture"><h1></h1></a>
+</div>
+    <div class="tombol"></div>
+    <div class="tombol2"></div>
+ <script>
+   
+ </script>
+</body>
+</html>

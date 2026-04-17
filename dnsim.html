@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Rangka HP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300&display=swap" rel="stylesheet">
+<style>
+body{
+    background-image: url('wpp.jpeg');
+    background-size: cover;
+    background-position: center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+/* Rangka HP */
+.hp{
+    width:280px;
+    height:560px;
+    background:black;
+    border:10px solid #2c2c2c;
+    border-radius:40px;
+    position:relative;
+    box-shadow:0 0 30px rgba(0,0,0,0.7);
+    overflow: hidden;
+}
+
+/* Layar */
+.layar{
+    width:100%;
+    height:100%;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background: white;
+}
+.jam{
+    position:absolute;
+    top:15px;
+    left:14%;
+    transform: translateX(-50%) scaleY(1.5);
+    transform-origin:center;
+    color: white;
+    font-size:14px;
+    font-weight:100;
+    font-family: 'Arial Narrow', sans-serif;
+    letter-spacing:2px;
+    line-height:1.1;
+  
+}
+
+
+
+/* Notch / kamera atas */
+.notch{
+    width:120px;
+    height:25px;
+    background:#111;
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:20px;
+    z-index:999;
+}
+
+/* Tombol samping */
+.tombol{
+    position:absolute;
+    width:5px;
+    height:50px;
+    background:#ece4e4;
+    right:-12px;
+    top:120px;
+    border-radius:10px;
+}
+
+.tombol2{
+    position:absolute;
+    width:5px;
+    height:80px;
+    background:#ece4e4;
+    left:-12px;
+    top:150px;
+    border-radius:10px;
+}
+.status-bar{
+  position: absolute;
+  top: 4px;
+  left:0;
+  right: 0;
+  
+  display: flex;
+  justify-content: space-between;
+  
+  
+  font-size: 14px;
+  z-index: 10;
+}
+.kanan{
+  display: flex;
+  gap: 5px;
+  font-size: 19px;
+  margin-left: auto;
+  margin-top: 10px;
+   margin-right: 10px;
+   color: white;
+  
+  
+}
+
+
+.gesture{
+    position:absolute;
+    bottom:5px;
+    left:50%;
+    transform:translateX(-50%);
+    
+    width:120px;
+    height:5px;
+    background: black;
+    border-radius:10px;
+    
+    opacity:0.8;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+.dana{
+  background:#f2f2f7;
+  font-family:Arial;
+  overflow:auto;
+}
+
+/* header biru */
+.dana-top{
+  background:#1e90ff;
+  color:white;
+  padding:15px;
+  border-bottom-left-radius:20px;
+  border-bottom-right-radius:20px;
+  
+
+  padding:50px 15px 15px; /* ⬅️ PINDAHIN KE SINI */
+
+  
+
+}
+
+.saldo{
+  font-size:14px;
+}
+
+.saldo b{
+  font-size:20px;
+}
+
+/* menu atas */
+.menu-atas{
+  display:flex;
+  justify-content:space-around;
+  margin-top:10px;
+  font-size:11px;
+  text-align:center;
+}
+
+.menu-atas i{
+  font-size:20px;
+  display:block;
+  margin-bottom:3px;
+}
+
+/* card fitur */
+.card-dana{
+  background:white;
+  margin:10px;
+  border-radius:15px;
+  padding:10px;
+}
+
+.fitur{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  font-size:11px;
+  text-align:center;
+}
+
+/* feed */
+.feed{
+  background:white;
+  margin:10px;
+  border-radius:15px;
+  padding:10px;
+  font-size:12px;
+}
+
+.feed-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.btn{
+  border:1px solid #1e90ff;
+  padding:3px 6px;
+  border-radius:5px;
+  font-size:10px;
+  color:#1e90ff;
+}
+
+/* banner */
+.banner img{
+  width:100%;
+  border-radius:10px;
+  margin:0 10px;
+}
+
+/* navbar */
+.dana-nav{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:60px;
+  background:white;
+  border-top:1px solid #ddd;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  font-size:10px;
+}
+
+.dana-nav div{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  color:#8e8e93;
+}
+
+.dana-nav i{
+  font-size:20px;
+}
+
+/* tombol PAY */
+.pay{
+  background:#1e90ff;
+  color:white !important;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  margin-top:-20px;
+  font-size:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="hp">
+    <div class="notch">
+
+    </div>
+    <!--layar-->
+    <div class="layar">
+        <div class="status-bar" >
+          
+                  <div class="jam" id="jam">12:15</div>
+          
+
+        <div class="kanan">
+          <i class="bi bi-wifi" ></i>
+          <i class="bi bi-battery-half"></i>
+        </div>
+      </div>
+     <div class="dana">
+
+  <!-- HEADER BIRU -->
+  <div class="dana-top">
+    <div class="saldo">
+      <span>Rp</span>
+      <b>9.870.976.456</b>
+    </div>
+
+    <div class="menu-atas">
+      <div><i class="bi bi-arrow-left-right"></i><span>Pindai</span></div>
+      <div><i class="bi bi-plus-square"></i><span>Isi Saldo</span></div>
+      <div><i class="bi bi-send"></i><span>Kirim</span></div>
+      <div><i class="bi bi-cash"></i><span>Minta</span></div>
+    </div>
+  </div>
+
+  <!-- CARD FITUR -->
+  <div class="card-dana">
+    <div class="fitur">
+      <div>Pulsa & Data</div>
+      <div>eMAS</div>
+      <div>A+ Rewards</div>
+      <div>DANA Siaga</div>
+      <div>DANA Goals</div>
+      <div>DANA Kaget</div>
+      <div>E-Money</div>
+      <div>Lihat Semua</div>
+    </div>
+  </div>
+
+  <!-- FEED -->
+  <div class="feed">
+    <div class="feed-top">
+      <b>Feed</b>
+      <span class="btn">TELUSURI</span>
+    </div>
+    <p>Teman Kamu berhasil mendapatkan <b style="color:#ff9500;">DANA Kaget</b></p>
+  </div>
+
+
+
+  <!-- TERBARU -->
+  <div class="feed">
+    <div class="feed-top">
+      <b>Terbaru Untukmu</b>
+      <span class="btn">LIHAT PROMO</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="dana-nav">
+    <div><i class="bi bi-house"></i><span>Beranda</span></div>
+    <div><i class="bi bi-clock-history"></i><span>Riwayat</span></div>
+
+    <div class="pay">
+      <i class="bi bi-qr-code"></i>
+      <span>PAY</span>
+    </div>
+
+    <div><i class="bi bi-wallet2"></i><span>Pocket</span></div>
+    <div><i class="bi bi-person"></i><span>Saya</span></div>
+  </div>
+
+</div>
+
+    </div>
+    <div class="tombol"></div>
+    <div class="tombol2"></div>
+  <a href="sim2.html" class="gesture"><h1></h1></a>
+</div>
+
+ <script>
+   
+ </script>
+</body>
+</html>

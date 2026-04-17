@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keuangan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f3f3f3;
+}
+
+/* ATAS */
+.atas {
+  background-color: #e0567c;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+.gmbr-dk {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.item-menu {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.item-menu img {
+  width: 24px;
+}
+
+.item-menu span {
+  display: none;
+}
+
+.item-menu.active {
+  background: white;
+  padding: 8px 16px;
+  border-radius: 50px;
+  gap: 8px;
+}
+
+.item-menu.active span {
+  display: inline;
+  font-size: 13px;
+  color: #e0567c;
+}
+
+/* CARD */
+.wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: -80px;
+}
+
+.card {
+  width: 420px;
+  background: pink;
+  border-radius: 25px;
+  padding: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  margin-top: 6px;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.arrow {
+  color: #999;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.month {
+  font-weight: 500;
+}
+
+/* CONTENT */
+.content {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.item {
+  flex: 1;
+}
+
+.amount {
+  font-weight: 600;
+}
+
+.green { color: #3bb273; }
+.red { color: #e05a5a; }
+
+.label {
+  font-size: 12px;
+  color: #888;
+}
+/* hilangin highlight biru */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* hilangin outline biru saat klik */
+.item-menu:focus,
+.arrow:focus {
+  outline: none;
+}
+
+/* optional: biar makin clean */
+.item-menu,
+.arrow {
+  user-select: none;
+}
+.atas1 {
+  background: white;
+  height: 1000px;
+
+  /* ini kuncinya 🔥 */
+  margin-top: -130px;
+
+  /* biar melengkung atasnya */
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+}
+.fab {
+  position: absolute;
+  bottom: 30px;
+  right: 20px;
+
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  border: none;
+  padding: 0;
+  cursor: pointer;
+
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fab img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+/* KALENDER */
+.calendar-box {
+  background: #fff;
+  border-radius: 25px;
+  padding: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.days, .dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 10px;
+}
+
+.days span {
+  font-size: 12px;
+  color: #888;
+}
+
+.dates div {
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.today {
+  background: #e0567c;
+  color: white;
+}
+/*  PENCIL */
+.input-page{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#fff;
+
+  border-top-left-radius:30px;
+  border-top-right-radius:30px;
+
+  transform:translateY(100%);
+  transition:0.3s;
+  z-index:9999;
+}
+
+.input-page.active{
+  transform:translateY(0);
+}
+
+/* tombol X */
+.close-btn{
+  font-size:22px;
+  color:#e0567c;
+  cursor:pointer;
+}
+/* PENGELUARAN */
+.header-pencil{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px;
+}
+
+/* biar tengah */
+.gmbr-pc{
+  display:flex;
+  gap:10px;
+}
+
+.itemm-menu {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.itemm-menu img {
+  width: 24px;
+}
+
+.itemm-menu span {
+  display: none;
+}
+
+.itemm-menu.active {
+  background: #e0567c;
+  padding: 8px 16px;
+  border-radius: 50px;
+  gap: 8px;
+}
+
+.itemm-menu.active span {
+  display: inline;
+  font-size: 13px;
+  color: white;
+}
+/* KATEGORI PENGELUARAN */
+.kategori{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  padding:20px;
+  text-align:center;
+}
+
+.kat img{
+  width:40px;
+  margin-bottom:5px;
+}
+
+.kat{
+  font-size:12px;
+}
+
+.kat.active{
+  background:#ffe3ec;
+  border-radius:20px;
+  padding:8px;
+  border:2px solid #e0567c;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ATAS -->
+<div class="atas">
+  <div class="gmbr-dk">
+
+    <div class="item-menu active" onclick="pilih(this)">
+      <img src="krnj.png">
+      <span>Detail</span>
+    </div>
+
+    <div class="item-menu" onclick="pilih(this)">
+      <img src="kal.png">
+      <span>Kalender</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- CARD -->
+<div class="atas1">
+  <div id="detailPage">
+  <!-- isi card kamu sekarang (wrapper + card) -->
+   <div class="wrapper">
+  <div class="card">
+    
+    <div class="header">
+      <span class="arrow" onclick="changeMonth(-1)">‹</span>
+      <span class="month" id="monthDisplay"></span>
+      <span class="arrow" onclick="changeMonth(1)">›</span>
+    </div>
+
+    <div class="content">
+      <div class="item">
+        <div class="amount green">Rp0</div>
+        <div class="label">Total</div>
+      </div>
+
+      <div class="item">
+        <div class="amount green">Rp0</div>
+        <div class="label">Penghasilan</div>
+      </div>
+
+      <div class="item">
+        <div class="amount red">Rp0</div>
+        <div class="label">Pengeluaran</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+ 
+  <div id="calendarPage" style="display:none; padding:20px;">
+
+  <div class="calendar-box">
+    <div class="cal-header">
+      <span onclick="changeMonth(-1)">‹</span>
+      <span id="monthDisplay2"></span>
+      <span onclick="changeMonth(1)">›</span>
+    </div>
+
+    <div class="days">
+      <span>Min</span><span>Sen</span><span>Sel</span>
+      <span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+    </div>
+
+    <div class="dates" id="dates"></div>
+     <div class="content">
+      <div class="item">
+        <div class="amount green">Rp0</div>
+        <div class="label">Total</div>
+      </div>
+
+      <div class="item">
+        <div class="amount green">Rp0</div>
+        <div class="label">Penghasilan</div>
+      </div>
+
+      <div class="item">
+        <div class="amount red">Rp0</div>
+        <div class="label">Pengeluaran</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- PENCIL -->
+<button class="fab" onclick="bukaInput()">
+  <img src="pen.png">
+</button>
+<div id="inputPage" class="input-page">
+
+  <div class="header-pencil">
+
+    <span class="close-btn" onclick="tutupInput()">✖</span>
+
+    <div class="gmbr-pc">
+      <div class="itemm-menu active" onclick="pilih(this)">
+        <img src="png.png">
+        <span>Pengeluaran</span>
+        
+      </div>
+
+      <div class="itemm-menu" onclick="pilih(this)">
+        <img src="pmsk.png">
+        <span>Pemasukan</span>
+      </div>
+    </div>
+
+    <span style="width:20px;"></span> <!-- penyeimbang kanan -->
+  </div>
+  <div class="kategori">
+
+  <div class="kat active">
+    <img src="mk.png">
+    <span>makanan</span>
+  </div>
+
+  <div class="kat">
+    <img src="hr.png">
+    <span>harian</span>
+  </div>
+
+  <div class="kat">
+    <img src="parkir.png">
+    <span>transport</span>
+  </div>
+
+  <div class="kat">
+    <img src="music.png">
+    <span>sosial</span>
+  </div>
+
+</div>
+</div>
+
+<script>
+/* MENU */
+function pilih(el) {
+  document.querySelectorAll('.item-menu').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* TANGGAL */
+let currentDate = new Date();
+
+function renderDate() {
+  let month = currentDate.getMonth() + 1;
+  let year = currentDate.getFullYear();
+  document.getElementById("monthDisplay").innerText = `${month}/${year}`;
+}
+
+function changeMonth(step) {
+  currentDate.setMonth(currentDate.getMonth() + step);
+  renderDate();
+}
+
+renderDate();
+
+/* KALENDER */
+function pilih(el) {
+  document.querySelectorAll('.item-menu').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+
+  let text = el.innerText.toLowerCase();
+
+  if (text.includes("detail")) {
+    document.getElementById("detailPage").style.display = "block";
+    document.getElementById("calendarPage").style.display = "none";
+  } else {
+    document.getElementById("detailPage").style.display = "none";
+    document.getElementById("calendarPage").style.display = "block";
+    renderCalendar();
+  }
+}
+function renderCalendar() {
+  let year = currentDate.getFullYear();
+  let month = currentDate.getMonth();
+
+  document.getElementById("monthDisplay2").innerText =
+    currentDate.toLocaleString("id-ID", { month: "long", year: "numeric" });
+
+  let firstDay = new Date(year, month, 1).getDay();
+  let lastDate = new Date(year, month + 1, 0).getDate();
+
+  let dates = document.getElementById("dates");
+  dates.innerHTML = "";
+
+  for (let i = 0; i < firstDay; i++) {
+    dates.innerHTML += "<div></div>";
+  }
+
+  for (let d = 1; d <= lastDate; d++) {
+    let isToday =
+      d === new Date().getDate() &&
+      month === new Date().getMonth();
+
+    dates.innerHTML += `<div class="${isToday ? 'today' : ''}">${d}</div>`;
+  }
+}
+/* PENCIL */
+
+function bukaInput(){
+  document.getElementById("inputPage").classList.add("active");
+}
+
+function tutupInput(){
+  document.getElementById("inputPage").classList.remove("active");
+}
+/* PENGELUARAN */ 
+function pilih(el) {
+  document.querySelectorAll('.itemm-menu').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>

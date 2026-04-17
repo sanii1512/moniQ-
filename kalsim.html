@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Rangka HP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300&display=swap" rel="stylesheet">
+<style>
+body{
+    background-image: url('wpp.jpeg');
+    background-size: cover;
+    background-position: center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+/* Rangka HP */
+.hp{
+    width:280px;
+    height:560px;
+    background:black;
+    border:10px solid #2c2c2c;
+    border-radius:40px;
+    position:relative;
+    box-shadow:0 0 30px rgba(0,0,0,0.7);
+}
+
+/* Layar */
+.layar{
+    width:100%;
+    height:100%;
+    background-color: white;
+    border-radius:30px;
+    background-size: cover;
+    background-position: center;
+}
+.jam{
+    position:absolute;
+    top:15px;
+    left:14%;
+    transform: translateX(-50%) scaleY(1.5);
+    transform-origin:center;
+
+    font-size:14px;
+    font-weight:100;
+    font-family: 'Arial Narrow', sans-serif;
+    letter-spacing:2px;
+    line-height:1.1;
+    color: white;
+}
+
+
+
+/* Notch / kamera atas */
+.notch{
+    width:120px;
+    height:25px;
+    background:#111;
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:20px;
+}
+
+/* Tombol samping */
+.tombol{
+    position:absolute;
+    width:5px;
+    height:50px;
+    background:#ece4e4;
+    right:-12px;
+    top:120px;
+    border-radius:10px;
+}
+
+.tombol2{
+    position:absolute;
+    width:5px;
+    height:80px;
+    background:#ece4e4;
+    left:-12px;
+    top:150px;
+    border-radius:10px;
+}
+.status-bar{
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  padding: 0 148px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  font-size: 14px;
+  z-index: 10;
+}
+.kanan{
+  display: flex;
+  gap: 5px;
+  font-size: 19px;
+}
+
+
+.gesture{
+    position:absolute;
+    bottom:5px;
+    left:50%;
+    transform:translateX(-50%);
+    
+    width:120px;
+    height:5px;
+    background: white;
+    border-radius:10px;
+    
+    opacity:0.8;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.buttons{
+  display:grid;
+  grid-template-columns: repeat(4,1fr);
+  gap:10px;
+}
+
+.btn{
+  height:55px;
+  border:none;
+  border-radius:50%;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.gray{
+  background:#a5a5a5;
+}
+
+.dark{
+  background:#333;
+  color:white;
+}
+
+.orange{
+  background:#ff9f0a;
+  color:white;
+}
+
+.zero{
+  grid-column: span 2;
+  border-radius:30px;
+  text-align:left;
+  padding-left:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="hp">
+    <div class="notch">
+      <div class="status-bar" >
+        
+        <div class="kanan">
+          <i class="bi bi-wifi" style="color: white;"></i>
+          <i class="bi bi-battery-half" style="color: white;"></i>
+        </div>
+      </div>
+    </div>
+    <!--layar-->
+    <div class="layar" style="background:black; display:flex; flex-direction:column; justify-content:flex-end; padding:15px; box-sizing:border-box;">
+      <div class="jam" id="jam">12:15</div>
+    
+
+  <div id="display" style="
+    color:white;
+    font-size:48px;
+    text-align:right;
+    margin-bottom:15px;
+    overflow:hidden;
+  ">0</div>
+
+  <div class="buttons">
+    <!-- baris 1 -->
+    <button class="btn gray" onclick="clearDisplay()">AC</button>
+    <button class="btn gray" onclick="plusMinus()">+/-</button>
+    <button class="btn gray" onclick="percent()">%</button>
+    <button class="btn orange" onclick="setOperator('/')">÷</button>
+
+    <!-- baris 2 -->
+    <button class="btn dark" onclick="append('7')">7</button>
+    <button class="btn dark" onclick="append('8')">8</button>
+    <button class="btn dark" onclick="append('9')">9</button>
+    <button class="btn orange" onclick="setOperator('*')">×</button>
+
+    <!-- baris 3 -->
+    <button class="btn dark" onclick="append('4')">4</button>
+    <button class="btn dark" onclick="append('5')">5</button>
+    <button class="btn dark" onclick="append('6')">6</button>
+    <button class="btn orange" onclick="setOperator('-')">−</button>
+
+    <!-- baris 4 -->
+    <button class="btn dark" onclick="append('1')">1</button>
+    <button class="btn dark" onclick="append('2')">2</button>
+    <button class="btn dark" onclick="append('3')">3</button>
+    <button class="btn orange" onclick="setOperator('+')">+</button>
+
+    <!-- baris 5 -->
+    <button class="btn dark zero" onclick="append('0')">0</button>
+    <button class="btn dark" onclick="append('.')">.</button>
+    <button class="btn orange" onclick="calculate()">=</button>
+
+
+</div>
+
+    </div>
+    <div class="tombol"></div>
+    <div class="tombol2"></div>
+  <a href="sim2.html" class="gesture"><h1></h1></a>
+</div>
+
+
+<!-- JAVA SCRIPT -->
+<script>
+let current = '';
+let operator = '';
+let previous = '';
+
+function append(num){
+  current += num;
+  updateDisplay();
+}
+
+function setOperator(op){
+  if(current === '') return;
+  operator = op;
+  previous = current;
+  current = '';
+}
+
+function calculate(){
+  if(previous === '' || current === '') return;
+  let result;
+  let a = parseFloat(previous);
+  let b = parseFloat(current);
+
+  if(operator === '+') result = a + b;
+  if(operator === '-') result = a - b;
+  if(operator === '*') result = a * b;
+  if(operator === '/') result = a / b;
+
+  current = result.toString();
+  operator = '';
+  previous = '';
+  updateDisplay();
+}
+
+function clearDisplay(){
+  current = '';
+  previous = '';
+  operator = '';
+  updateDisplay();
+}
+
+function plusMinus(){
+  current = (parseFloat(current) * -1).toString();
+  updateDisplay();
+}
+
+function percent(){
+  current = (parseFloat(current) / 100).toString();
+  updateDisplay();
+}
+
+function updateDisplay(){
+  document.getElementById("display").innerText = current || '0';
+}
+</script>
+</body>
+</html>

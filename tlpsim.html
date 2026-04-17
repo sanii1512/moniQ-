@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Rangka HP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300&display=swap" rel="stylesheet">
+<style>
+body{
+    background-image: url('wpp.jpeg');
+    background-size: cover;
+    background-position: center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+/* Rangka HP */
+.hp{
+    width:280px;
+    height:560px;
+    background:black;
+    border:10px solid #2c2c2c;
+    border-radius:40px;
+    position:relative;
+    box-shadow:0 0 30px rgba(0,0,0,0.7);
+}
+
+/* Layar */
+.layar{
+    width:100%;
+    height:100%;
+    background-color: white;
+    border-radius:30px;
+    background-size: cover;
+    background-position: center;
+}
+.jam{
+    position:absolute;
+    top:15px;
+    left:14%;
+    transform: translateX(-50%) scaleY(1.5);
+    transform-origin:center;
+
+    font-size:14px;
+    font-weight:100;
+    font-family: 'Arial Narrow', sans-serif;
+    letter-spacing:2px;
+    line-height:1.1;
+  
+}
+
+
+
+/* Notch / kamera atas */
+.notch{
+    width:120px;
+    height:25px;
+    background:#111;
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:20px;
+}
+
+/* Tombol samping */
+.tombol{
+    position:absolute;
+    width:5px;
+    height:50px;
+    background:#e0d3e9;
+    right:-12px;
+    top:120px;
+    border-radius:10px;
+}
+
+.tombol2{
+    position:absolute;
+    width:5px;
+    height:80px;
+    background:#e0d3e9;
+    left:-12px;
+    top:150px;
+    border-radius:10px;
+}
+.status-bar{
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  padding: 0 148px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  font-size: 14px;
+  z-index: 10;
+}
+.kanan{
+  display: flex;
+  gap: 5px;
+  font-size: 19px;
+}
+
+/* header */
+.header{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding-top:20px;
+    font-size:14px;
+}
+
+.header span{
+    color:#8e8e93;
+    padding-top: 20px;
+}
+
+.header .active{
+    color:#007aff;
+    font-weight:500;
+    padding-top: 20px;
+}
+
+/* list */
+.call-list{
+    margin-top:20px;
+}
+
+/* item */
+.call-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 15px;
+    border-bottom:1px solid #eee;
+}
+
+/* kiri */
+.nama{
+    font-size:16px;
+    color:black;
+}
+
+.nama.merah{
+    color:red;
+}
+
+.status{
+    font-size:12px;
+    color:#8e8e93;
+}
+
+/* kanan */
+.kanan{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.waktu{
+    font-size:12px;
+    color:#8e8e93;
+}
+
+.kanan i{
+    color:#007aff;
+    font-size:18px;
+}
+
+/* menu bawah */
+.menu{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    display:flex;
+    justify-content:space-around;
+    font-size:10px;
+    color:#8e8e93;
+}
+
+.menu div{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.menu i{
+    font-size:20px;
+}
+
+.menu .active{
+    color:#007aff;
+}
+.gesture{
+    position:absolute;
+    bottom:6px;
+    left:50%;
+    transform:translateX(-50%);
+    
+    width:120px;
+    height:5px;
+    background: black;
+    border-radius:10px;
+    
+    opacity:0.8;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+</style>
+</head>
+<body>
+
+<div class="hp">
+    <div class="notch">
+      <div class="status-bar" >
+        
+        <div class="kanan">
+          <i class="bi bi-wifi" style="color: black;"></i>
+          <i class="bi bi-battery-half" style="color: black;"></i>
+        </div>
+      </div>
+    </div>
+    <!--layar-->
+    <div class="layar">
+      <div class="jam" id="jam">12:15</div>
+      <!-- HEADER -->
+  <div class="header">
+    <span class="active">Semua</span>
+    <span>Tak Terjawab</span>
+  </div>
+
+  <!-- LIST PANGGILAN -->
+  <div class="call-list">
+
+    <div class="call-item">
+      <div class="info">
+        <div class="nama merah">Musibah</div>
+        <div class="status">Tak terjawab</div>
+      </div>
+      <div class="kanan">
+        <span class="waktu">Kemarin</span>
+        <i class="bi bi-telephone"></i>
+      </div>
+    </div>
+
+    <div class="call-item">
+      <div class="info">
+        <div class="nama">Mama</div>
+        <div class="status">Masuk</div>
+      </div>
+      <div class="kanan">
+        <span class="waktu">10:21</span>
+        <i class="bi bi-telephone"></i>
+      </div>
+    </div>
+
+    <div class="call-item">
+      <div class="info">
+        <div class="nama">Ayah</div>
+        <div class="status">Keluar</div>
+      </div>
+      <div class="kanan">
+        <span class="waktu">09:10</span>
+        <i class="bi bi-telephone"></i>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MENU BAWAH -->
+  <div class="menu">
+    <div><i class="bi bi-star"></i><span>Favorit</span></div>
+    <div class="active"><i class="bi bi-clock"></i><span>Terbaru</span></div>
+    <div><i class="bi bi-person"></i><span>Kontak</span></div>
+    <div><i class="bi bi-grid"></i><span>Keypad</span></div>
+    <div><i class="bi bi-voicemail"></i><span>Voicemail</span></div>
+  </div>
+
+    </div>
+    <div class="tombol"></div>
+    <div class="tombol2"></div>
+  <a href="sim2.html" class="gesture"><h1></h1></a>
+</div>
+
+ <script>
+   
+ </script>
+</body>
+</html>

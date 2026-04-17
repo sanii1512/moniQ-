@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Rangka HP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300&display=swap" rel="stylesheet">
+<style>
+body{
+    background-image: url('wpp.jpeg');
+    background-size: cover;
+    background-position: center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+/* Rangka HP */
+.hp{
+    width:280px;
+    height:560px;
+    background:black;
+    border:10px solid #2c2c2c;
+    border-radius:40px;
+    position:relative;
+    box-shadow:0 0 30px rgba(0,0,0,0.7);
+    overflow: hidden;
+}
+
+/* Layar */
+.layar{
+    width:100%;
+    height:100%;
+    background-color: white;
+    border-radius:30px;
+    background-size: cover;
+    background-position: center;
+}
+.jam{
+    position:absolute;
+    top:15px;
+    left:14%;
+    transform: translateX(-50%) scaleY(1.5);
+    transform-origin:center;
+
+    font-size:14px;
+    font-weight:100;
+    font-family: 'Arial Narrow', sans-serif;
+    letter-spacing:2px;
+    line-height:1.1;
+  
+}
+
+
+
+/* Notch / kamera atas */
+.notch{
+    width:120px;
+    height:25px;
+    background:#111;
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:20px;
+}
+
+/* Tombol samping */
+.tombol{
+    position:absolute;
+    width:5px;
+    height:50px;
+    background:#ece4e4;
+    right:-12px;
+    top:120px;
+    border-radius:10px;
+}
+
+.tombol2{
+    position:absolute;
+    width:5px;
+    height:80px;
+    background:#ece4e4;
+    left:-12px;
+    top:150px;
+    border-radius:10px;
+}
+.status-bar{
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  padding: 0 148px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  font-size: 14px;
+  z-index: 10;
+}
+.kanan{
+  display: flex;
+  gap: 5px;
+  font-size: 19px;
+}
+
+
+.gesture{
+    position:absolute;
+    bottom:5px;
+    left:50%;
+    transform:translateX(-50%);
+    
+    width:120px;
+    height:5px;
+    background: black;
+    border-radius:10px;
+    
+    opacity:0.8;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+.music{
+  background:#f2f2f7;
+  color:black;
+  font-family:Arial;
+  padding:10px;
+  box-sizing:border-box;
+  overflow:auto;
+  padding-top: 45px;
+}
+
+/* header */
+.music-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:14px;
+}
+
+.back{
+  color:#ff3b30;
+}
+
+.title{
+  font-weight:bold;
+}
+
+/* search */
+.search-music{
+  background:#e5e5ea;
+  padding:8px;
+  border-radius:10px;
+  margin:10px 0;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:#777;
+}
+
+/* list lagu */
+.song{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 0;
+  border-bottom:1px solid #ddd;
+  background:white;
+}
+
+.song img{
+  width:40px;
+  height:40px;
+  border-radius:5px;
+}
+
+.info{
+  flex:1;
+  font-size:12px;
+}
+
+.info span{
+  color:#8e8e93;
+  font-size:11px;
+}
+
+/* player */
+.player{
+  position:absolute;
+  bottom:55px;
+  left:5px;
+  right:5px;
+  background:white;
+  border-radius:12px;
+  padding:8px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.player img{
+  width:30px;
+  height:30px;
+  border-radius:5px;
+}
+
+.controls{
+  margin-left:auto;
+  display:flex;
+  gap:10px;
+  font-size:18px;
+}
+
+/* navbar */
+.music-nav{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:55px;
+  background:#fff;
+  border-top:1px solid #ddd;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  font-size:10px;
+  padding-bottom: 10px;
+}
+
+.music-nav div{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  color:#8e8e93;
+}
+
+.music-nav i{
+  font-size:20px;
+}
+
+.music-nav .active{
+  color:#ff3b30;
+}
+</style>
+</head>
+<body>
+
+<div class="hp">
+    <div class="notch">
+      <div class="status-bar" >
+        
+        <div class="kanan">
+          <i class="bi bi-wifi" style="color: black;"></i>
+          <i class="bi bi-battery-half" style="color: black;"></i>
+        </div>
+      </div>
+    </div>
+    <!--layar-->
+    <div class="layar">
+      <div class="jam" id="jam">12:15</div>
+   <div class="music">
+
+  <!-- Header -->
+  <div class="music-top">
+    <span class="back">‹ Library</span>
+    <span class="title">Songs</span>
+    <i class="bi bi-list"></i>
+  </div>
+
+  <!-- Search -->
+  <div class="search-music">
+    <i class="bi bi-search"></i>
+    <span>Find in Songs</span>
+    <i class="bi bi-mic"></i>
+  </div>
+
+  <!-- List lagu -->
+  <div class="list">
+
+    <div class="song">
+      <img src="p1.jpg">
+      <div class="info">
+        <b>Die for you</b>
+        <span>The wekeend</span>
+      </div>
+      <i class="bi bi-three-dots"></i>
+    </div>
+
+    <div class="song">
+      <img src="p2.jpg">
+      <div class="info">
+        <b>Arcade</b>
+        <span>Duncan Laurence</span>
+      </div>
+      <i class="bi bi-three-dots"></i>
+    </div>
+
+    <div class="song">
+      <img src="p3.jpg">
+      <div class="info">
+        <b>Lovely</b>
+        <span>Billie Eilish</span>
+      </div>
+      <i class="bi bi-three-dots"></i>
+    </div>
+
+    <div class="song">
+      <img src="p4.jpg">
+      <div class="info">
+        <b>Snooze</b>
+        <span>SZA</span>
+      </div>
+      <i class="bi bi-three-dots"></i>
+    </div>
+    
+    <div class="song">
+      <img src="p5.jpg">
+      <div class="info">
+        <b>See you Again</b>
+        <span>Taylor, The Creator</span>
+      </div>
+      <i class="bi bi-three-dots"></i>
+    </div>
+    
+    <div class="song">
+      <img src="p6.jpg">
+      <div class="info">
+        <b>Therefore I am</b>
+        <span>Billie Eilish</span>
+      </div>
+      <i class="bi bi-three-dots"></i>
+    </div>
+  </div>
+
+  <!-- Mini Player -->
+  <div class="player">
+    <img src="bl.jpeg">
+    <span>I Love You...</span>
+    <div class="controls">
+      <i class="bi bi-play-fill"></i>
+      <i class="bi bi-skip-forward-fill"></i>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <div class="music-nav">
+    <div><i class="bi bi-house"></i><span>Home</span></div>
+    <div><i class="bi bi-grid"></i><span>Browse</span></div>
+    <div><i class="bi bi-broadcast"></i><span>Radio</span></div>
+    <div class="active"><i class="bi bi-music-note"></i><span>Library</span></div>
+    <div><i class="bi bi-search"></i><span>Search</span></div>
+  </div>
+
+</div>
+
+    </div>
+    <div class="tombol"></div>
+    <div class="tombol2"></div>
+  <a href="sim2.html" class="gesture"><h1></h1></a>
+</div>
+
+ <script>
+   
+ </script>
+</body>
+</html>
